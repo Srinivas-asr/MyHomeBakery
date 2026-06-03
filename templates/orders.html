@@ -1,0 +1,110 @@
+{% extends 'admin_dashboard.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">Orders</h4>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Customer</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+
+                    <td>{{ order[0] }}</td>
+
+                    <td>
+                        <img src="{{ url_for('static',
+                        filename='images/' + order[1]) }}"
+                        width="70">
+                    </td>
+
+                    <td>{{ order[2] }}</td>
+
+                    <td>{{ order[4] }}</td>
+
+                    <td>{{ order[5] }}</td>
+
+                    <td>₹{{ order[8] }}</td>
+
+                    <td>
+
+                        {% if order[10] == "Pending" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                        {% elif order[10] == "Packed" %}
+
+                            <span class="badge bg-primary">
+                                Packed
+                            </span>
+
+                        {% elif order[10] == "Delivered" %}
+
+                            <span class="badge bg-success">
+                                Delivered
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if order[10] == "Pending" %}
+
+                        <a href="/packed_order/{{ order[0] }}"
+                           class="btn btn-primary btn-sm">
+                            Packed
+                        </a>
+
+                        {% endif %}
+
+                        <a href="/order_details/{{ order[0] }}"
+                           class="btn btn-info btn-sm">
+                            More
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

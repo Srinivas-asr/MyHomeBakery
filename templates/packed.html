@@ -1,0 +1,91 @@
+{% extends 'admin_dashboard.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Packed Orders</h4>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Customer</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+
+                    <td>{{ order[0] }}</td>
+
+                    <td>
+                        <img src="{{ url_for('static',
+                        filename='images/' + order[1]) }}"
+                        width="70"
+                        height="70"
+                        style="object-fit:cover;">
+                    </td>
+
+                    <td>{{ order[2] }}</td>
+
+                    <td>{{ order[4] }}</td>
+
+                    <td>{{ order[5] }}</td>
+
+                    <td>₹{{ order[8] }}</td>
+
+                    <td>
+                        <span class="badge bg-primary">
+                            Packed
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <a href="/deliver_order/{{ order[0] }}"
+                           class="btn btn-success btn-sm"
+                           onclick="return confirm('Mark as Delivered?')">
+                            Delivery
+                        </a>
+
+                        <a href="/order_details/{{ order[0] }}"
+                           class="btn btn-info btn-sm">
+                            More
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+/* =========================
+   Mobile Responsive Styles
+   ========================= */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    /* Navbar */
+    .navbar-brand {
+        font-size: 20px !important;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    /* Headings */
+    h1 {
+        font-size: 28px !important;
+    }
+
+    h2 {
+        font-size: 24px !important;
+    }
+
+    h3 {
+        font-size: 20px !important;
+    }
+
+    h4 {
+        font-size: 18px !important;
+    }
+
+    h5 {
+        font-size: 16px !important;
+    }
+
+    /* Paragraphs */
+    p {
+        font-size: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+
+    /* Tables */
+    .table {
+        font-size: 13px;
+    }
+
+    /* Cards */
+    .card-title {
+        font-size: 16px;
+    }
+
+    .card-text {
+        font-size: 13px;
+    }
+
+    /* Hero Section */
+    .hero h1,
+    .hero-content h1 {
+        font-size: 28px !important;
+    }
+
+    .hero p,
+    .hero-content p {
+        font-size: 14px !important;
+    }
+}

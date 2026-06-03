@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Item</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    
+    <link href="{{ url_for('static', filename='css/style.css') }}"
+      rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h3>Edit Bakery Item</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form action="/update_item/{{ item[0] }}"
+                  method="POST">
+
+                <div class="mb-3">
+                    <label>Name</label>
+
+                    <input type="text"
+                           name="name"
+                           value="{{ item[2] }}"
+                           class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Flavour</label>
+
+                    <input type="text"
+                           name="flavour"
+                           value="{{ item[3] }}"
+                           class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Category</label>
+
+                    <input type="text"
+                           name="category"
+                           value="{{ item[4] }}"
+                           class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Price</label>
+
+                    <input type="number"
+                           name="price"
+                           value="{{ item[5] }}"
+                           class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Offer Price</label>
+
+                    <input type="number"
+                           name="offer_price"
+                           value="{{ item[6] }}"
+                           class="form-control">
+                </div>
+
+                <button class="btn btn-success">
+                    Update Item
+                </button>
+
+                <a href="/admin"
+                   class="btn btn-secondary">
+                   Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

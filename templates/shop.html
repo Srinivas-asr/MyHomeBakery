@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">
+        Bakery Shop
+    </h2>
+
+    <form method="GET">
+
+        <div class="row mb-4">
+
+            <div class="col-md-5">
+                <input type="text" name="search" class="form-control" placeholder="Search Products">
+            </div>
+
+            <div class="col-md-4">
+                <select name="sort" class="form-select">
+                    <option value="">Sort By</option>
+                    <option value="low_high">Price Low → High</option>
+                    <option value="high_low">Price High → Low</option>
+                    <option value="a_z">Name A → Z</option>
+                    <option value="z_a">Name Z → A</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-success w-100">Search</button>
+            </div>
+
+        </div>
+    </form>
+
+    <div class="row">
+
+        {% for item in items %}
+
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <img src="{{ url_for('static', filename='images/' + item[1]) }}"
+                     class="card-img-top"
+                     style="height:220px; object-fit:cover;">
+
+                <div class="card-body">
+
+                    <h5>{{ item[2] }}</h5>
+                    <p>{{ item[3] }}</p>
+
+                    <h6>
+                        <del class="text-danger">₹{{ item[5] }}</del>
+                        <span class="text-success fw-bold">₹{{ item[6] }}</span>
+                    </h6>
+
+                    <!-- ONLY ADD TO CART -->
+                    <a href="/add_to_cart/{{ item[0] }}"
+                       class="btn btn-warning w-100 mt-2">
+                        🛒 Add to Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

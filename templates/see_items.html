@@ -1,0 +1,178 @@
+{% extends 'admin_dashboard.html' %}
+
+{% block content %}
+
+<style>
+
+.items-table{
+    font-size:13px;
+}
+
+.product-img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.action-btn{
+    margin:2px;
+}
+
+</style>
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+            <h4 class="mb-0">Bakery Items</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <form method="GET" action="/admin/see-items">
+
+    <div class="row mb-3">
+
+        <div class="col-md-4">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search Item Name or Flavour"
+                   value="{{ request.args.get('search','') }}">
+        </div>
+
+        <div class="col-md-3">
+            <select name="category" class="form-select">
+
+                <option value="">All Categories</option>
+
+                <option value="Cakes">Cakes</option>
+                <option value="Pastries">Pastries</option>
+                <option value="Cupcakes">Cupcakes</option>
+                <option value="Donuts">Donuts</option>
+                <option value="Muffins">Muffins</option>
+                <option value="Cookies">Cookies</option>
+                <option value="Brownies">Brownies</option>
+                <option value="Cheesecakes">Cheesecakes</option>
+                <option value="Breads">Breads</option>
+                <option value="Buns">Buns</option>
+                <option value="Puffs">Puffs</option>
+                <option value="Pizza">Pizza</option>
+                <option value="Sandwiches">Sandwiches</option>
+                <option value="Cream Rolls">Cream Rolls</option>
+                <option value="Chocolates">Chocolates</option>
+
+            </select>
+        </div>
+
+        <div class="col-md-3">
+
+            <select name="sort" class="form-select">
+
+                <option value="">Sort By</option>
+
+                <option value="low_high">
+                    Price Low → High
+                </option>
+
+                <option value="high_low">
+                    Price High → Low
+                </option>
+
+                <option value="a_z">
+                    Name A → Z
+                </option>
+
+                <option value="z_a">
+                    Name Z → A
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-success w-100">
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+                <table class="table table-bordered table-hover items-table">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Flavour</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Offer Price</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for item in items %}
+
+                    <tr>
+
+                        <td>{{ item[0] }}</td>
+
+                        <td>
+                            <img src="{{ url_for('static',
+                            filename='images/' + item[1]) }}"
+                            class="product-img">
+                        </td>
+
+                        <td>{{ item[2] }}</td>
+                        <td>{{ item[3] }}</td>
+                        <td>{{ item[4] }}</td>
+                        <td>₹{{ item[5] }}</td>
+                        <td>₹{{ item[6] }}</td>
+
+                        <td>
+
+    <a href="/edit_item/{{ item[0] }}"
+       class="btn btn-primary btn-sm">
+       Edit
+    </a>
+
+    <a href="/delete_item/{{ item[0] }}"
+       class="btn btn-danger btn-sm"
+       onclick="return confirm('Delete this item permanently?')">
+       Delete
+    </a>
+
+</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

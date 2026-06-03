@@ -1,0 +1,216 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.cart-item {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #fff;
+}
+
+.cart-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cart-info {
+    flex: 1;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.qty-box input {
+    width: 70px;
+    padding: 5px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.summary-box {
+    padding: 20px;
+    border: 1px solid #000;
+    border-radius: 10px;
+    margin-top: 20px;
+    background: #f9f9f9;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+}
+
+.total-text {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+</style>
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">🛒 My Cart</h2>
+
+    <form action="/place_order" method="POST">
+
+        {% set grand_total = 0 %}
+
+        {% for item in cart %}
+
+        {% set total = item.offer_price * item.qty %}
+        {% set grand_total = grand_total + total %}
+
+        <div class="cart-item">
+
+            <!-- IMAGE -->
+            <img src="{{ url_for('static', filename='images/' + item.image) }}"
+                 class="cart-img">
+
+            <!-- INFO -->
+            <div class="cart-info">
+
+                <div class="title">{{ item.name }}</div>
+                <div>{{ item.flavour }}</div>
+
+                <div class="price">
+                    ₹{{ item.offer_price }}
+                </div>
+
+                <!-- QUANTITY CONTROLS -->
+                <div class="qty-box">
+
+                    <button type="button" onclick="changeQty(this, -1)">⬇</button>
+
+                    <input type="number"
+                           name="qty_{{ item.id }}"
+                           value="{{ item.qty }}"
+                           min="1"
+                           class="qty-input"
+                           data-price="{{ item.offer_price }}"
+                           oninput="updateTotal()">
+
+                    <button type="button" onclick="changeQty(this, 1)">⬆</button>
+
+                </div>
+
+                <div class="total-text">
+                    Item Total: ₹<span class="item-total">
+                        {{ total }}
+                    </span>
+                </div>
+
+                <a href="/remove_from_cart/{{ item.id }}"
+                   class="btn btn-danger btn-sm mt-2">
+                    Remove
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <!-- CUSTOMER DETAILS -->
+        <div class="summary-box">
+
+            <h4>Customer Details</h4>
+
+            <div class="form-group">
+                <input type="text" name="customer_name" placeholder="Name" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="phone" placeholder="Phone" required>
+            </div>
+
+            <div class="form-group">
+                <textarea name="address" placeholder="Address" required></textarea>
+            </div>
+
+            <h3>
+                Grand Total: ₹<span id="grandTotal">{{ grand_total }}</span>
+            </h3>
+
+            <button class="btn btn-success checkout-btn">
+                Place Order
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+// increase / decrease qty
+function changeQty(btn, change) {
+    let input = btn.parentElement.querySelector("input");
+    let value = parseInt(input.value) + change;
+
+    if (value < 1) value = 1;
+
+    input.value = value;
+    updateTotal();
+}
+
+// update totals dynamically
+function updateTotal() {
+
+    let items = document.querySelectorAll(".cart-item");
+    let grandTotal = 0;
+
+    items.forEach(item => {
+
+        let input = item.querySelector(".qty-input");
+        let price = parseFloat(input.dataset.price);
+        let qty = parseInt(input.value);
+
+        let total = price * qty;
+
+        item.querySelector(".item-total").innerText = total;
+
+        grandTotal += total;
+    });
+
+    document.getElementById("grandTotal").innerText = grandTotal;
+}
+
+</script>
+
+{% endblock %}

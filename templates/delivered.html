@@ -1,0 +1,105 @@
+{% extends 'admin_dashboard.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+        <h4>Delivered Orders</h4>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for order in orders %}
+
+            <tr>
+
+                <td>{{ order[0] }}</td>
+
+                <td>
+                    <img src="{{ url_for('static',
+                    filename='images/' + order[1]) }}"
+                    width="60" height="60">
+                </td>
+
+                <td>{{ order[2] }}</td>
+                <td>{{ order[4] }}</td>
+                <td>{{ order[5] }}</td>
+                <td>₹{{ order[8] }}</td>
+
+                <td>
+
+                    <!-- MORE BUTTON -->
+                    <a href="/order_details/{{ order[0] }}"
+                       class="btn btn-info btn-sm">
+                        More
+                    </a>
+
+                    <!-- DELETE BUTTON -->
+                    <button class="btn btn-danger btn-sm"
+                            onclick="deleteOrder({{ order[0] }})">
+
+                        Delete
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Hidden form -->
+<form id="deleteForm" method="POST" style="display:none;">
+    <input type="hidden" name="admin_password" id="admin_password">
+</form>
+
+<script>
+
+function deleteOrder(orderId)
+{
+    let password = prompt("Enter Admin Password to Delete Order:");
+
+    if (password === null || password === "") {
+        alert("Cancelled");
+        return;
+    }
+
+    // set password in hidden input
+    document.getElementById("admin_password").value = password;
+
+    // set form action dynamically
+    let form = document.getElementById("deleteForm");
+    form.action = "/delete_order/" + orderId;
+
+    // submit form
+    form.submit();
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.product-img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.btn-add {
+    width: 100%;
+    font-size: 20px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.image-box {
+    text-align: center;
+}
+
+</style>
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <!-- IMAGE + ADD BUTTON -->
+        <div class="col-md-5">
+
+            <div class="image-box">
+
+                <img src="{{ url_for('static',
+                filename='images/' + item[1]) }}"
+                class="product-img">
+
+                <!-- ➕ ADD BUTTON (GO TO SHOP) -->
+                <a href="/shop"
+                   class="btn btn-success btn-add">
+
+                    ➕ Add More Items
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT DETAILS -->
+        <div class="col-md-7">
+
+            <h2>{{ item[2] }}</h2>
+            <h5>{{ item[3] }}</h5>
+
+            <h4 class="text-success">
+                ₹{{ item[6] }}
+            </h4>
+
+            <!-- ORDER FORM -->
+            <form action="/place_order" method="POST">
+
+                <div class="mb-3">
+                    <label>Quantity</label>
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           value="1"
+                           class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text"
+                           name="customer_name"
+                           class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Phone</label>
+                    <input type="text"
+                           name="phone"
+                           class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label>Address</label>
+                    <textarea name="address"
+                              class="form-control"></textarea>
+                </div>
+
+                <input type="hidden"
+                       name="image"
+                       value="{{ item[1] }}">
+
+                <input type="hidden"
+                       name="product_name"
+                       value="{{ item[2] }}">
+
+                <input type="hidden"
+                       name="flavour"
+                       value="{{ item[3] }}">
+
+                <input type="hidden"
+                       name="offer_price"
+                       value="{{ item[6] }}">
+
+                <!-- BUTTONS -->
+                <div class="d-flex gap-2">
+
+                    <!-- PLACE ORDER -->
+                    <button class="btn btn-success flex-fill">
+                        Place Order
+                    </button>
+
+                    <a href="/add_to_cart/{{ item[0] }}" class="btn btn-warning">
+    Add to Cart
+</a>
+
+                    <!-- REMOVE BUTTON -->
+                    <a href="/shop"
+                       class="btn btn-danger flex-fill">
+
+                        Remove
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

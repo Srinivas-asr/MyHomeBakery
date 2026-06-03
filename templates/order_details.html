@@ -1,0 +1,48 @@
+{% extends 'admin_dashboard.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-info text-white">
+        <h4>Order Details</h4>
+    </div>
+
+    <div class="card-body">
+
+        <img src="{{ url_for('static',
+        filename='images/' + order[1]) }}"
+        width="200"
+        class="mb-3">
+
+        <p><strong>Order ID:</strong> {{ order[0] }}</p>
+
+        <p><strong>Product:</strong> {{ order[2] }}</p>
+
+        <p><strong>Flavour:</strong> {{ order[3] }}</p>
+
+        <p><strong>Quantity:</strong> {{ order[4] }}</p>
+
+        <p><strong>Customer:</strong> {{ order[5] }}</p>
+
+        <p><strong>Phone:</strong> {{ order[6] }}</p>
+
+        <p><strong>Address:</strong> {{ order[7] }}</p>
+
+        <p><strong>Total Price:</strong> ₹{{ order[8] }}</p>
+
+        <p><strong>Email:</strong> {{ order[9] }}</p>
+
+        <p><strong>Status:</strong> {{ order[10] }}</p>
+        <p><strong>Order Placed:</strong>{{ order[11].strftime('%d-%m-%Y %I:%M %p') }} </p>
+
+        <a href="/admin/orders"
+           class="btn btn-secondary">
+            Back
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
