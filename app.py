@@ -14,23 +14,22 @@ def login():
         username = request.form['username']
         password = request.form['password']
 
-        # Admin Login
+        # ADMIN LOGIN
         if username == "admin" and password == "123":
 
             session.clear()
+
             session['admin_logged_in'] = True
+            session['admin_name'] = "Administrator"
 
             return redirect('/admin/orders')
 
-        # User Login
-        cursor.execute(
-            """
+        # USER LOGIN
+        cursor.execute("""
             SELECT *
             FROM users
             WHERE email=%s AND password=%s
-            """,
-            (username, password)
-        )
+        """, (username, password))
 
         user = cursor.fetchone()
 
@@ -42,7 +41,7 @@ def login():
             session['user_name'] = user[1]
             session['user_email'] = user[2]
 
-            return redirect('/user-dashboard')
+            return redirect('/shop')
 
         return render_template(
             'login.html',
@@ -55,8 +54,12 @@ def login():
 
 @app.route('/logout')
 def logout():
+
     session.clear()
+
     return redirect('/')
+
+
 
 UPLOAD_FOLDER = "static/images"
 
@@ -225,11 +228,18 @@ def delete_order(order_id):
 
 @app.route('/admin/add-items')
 def add_items():
+
+    if not session.get('admin_logged_in'):
+        return redirect('/login')
+
     return render_template('add_items.html')
 
 
 @app.route('/admin/see-items')
 def see_items():
+
+    if not session.get('admin_logged_in'):
+        return redirect('/login')
     search = request.args.get('search', '')
     category = request.args.get('category', '')
     sort = request.args.get('sort', '')
@@ -277,6 +287,9 @@ def see_items():
 
 @app.route('/admin/users')
 def users():
+    if not session.get('admin_logged_in'):
+        return redirect('/login')
+
 
     cursor.execute("SELECT * FROM users")
     users = cursor.fetchall()
@@ -358,6 +371,8 @@ def add_item():
 
 @app.route('/admin')
 def admin():
+    if not session.get('admin_logged_in'):
+        return redirect('/login')
     cursor.execute("SELECT * FROM users")
     users = cursor.fetchall()
     cursor.execute("SELECT * FROM items")
@@ -710,6 +725,8 @@ def contact():
 
 @app.route('/admin/contact-details')
 def admin_contact_details():
+    if not session.get('admin_logged_in'):
+        return redirect('/login')
 
     cursor = db.cursor()
 

@@ -4,171 +4,285 @@
 
 <style>
 
-.cart-item {
-    display: flex;
-    gap: 20px;
-    padding: 15px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    margin-bottom: 15px;
-    background: #fff;
+.cart-item{
+    display:flex;
+    gap:20px;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-bottom:15px;
+    background:#fff;
 }
 
-.cart-img {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 10px;
+.cart-img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:10px;
 }
 
-.cart-info {
-    flex: 1;
+.cart-info{
+    flex:1;
 }
 
-.title {
-    font-size: 18px;
-    font-weight: bold;
+.title{
+    font-size:18px;
+    font-weight:bold;
 }
 
-.price {
-    color: green;
-    font-weight: bold;
+.price{
+    color:green;
+    font-weight:bold;
 }
 
-.qty-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 8px;
+.qty-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:8px;
 }
 
-.qty-box input {
-    width: 70px;
-    padding: 5px;
-    text-align: center;
-    font-size: 16px;
+.qty-box input{
+    width:70px;
+    padding:5px;
+    text-align:center;
+    font-size:16px;
 }
 
-.summary-box {
-    padding: 20px;
-    border: 1px solid #000;
-    border-radius: 10px;
-    margin-top: 20px;
-    background: #f9f9f9;
+.summary-box{
+    padding:20px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-top:20px;
+    background:#f9f9f9;
 }
 
-.form-group {
-    margin-bottom: 10px;
+.form-group{
+    margin-bottom:10px;
 }
 
 .form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
+.form-group textarea{
+    width:100%;
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
 }
 
-.checkout-btn {
-    width: 100%;
-    padding: 12px;
-    font-size: 18px;
+.checkout-btn{
+    width:100%;
+    padding:12px;
+    font-size:18px;
 }
 
-.total-text {
-    font-weight: bold;
-    font-size: 16px;
+.total-text{
+    font-weight:bold;
+    font-size:16px;
+}
+
+.add-item-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:300px;
+    border:3px dashed #28a745;
+    border-radius:12px;
+    background:#f8fff8;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.add-item-box:hover{
+    background:#eaffea;
+    transform:scale(1.03);
+}
+
+.add-item-box span{
+    font-size:80px;
+    color:#28a745;
+    font-weight:bold;
+}
+
+.add-text{
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+    color:#28a745;
 }
 
 </style>
 
 <div class="container mt-4">
 
-    <h2 class="text-center mb-4">🛒 My Cart</h2>
+    <h2 class="text-center mb-4">
+        🛒 My Cart
+    </h2>
 
     <form action="/place_order" method="POST">
 
         {% set grand_total = 0 %}
 
-        {% for item in cart %}
+        <div class="row g-3">
 
-        {% set total = item.offer_price * item.qty %}
-        {% set grand_total = grand_total + total %}
+            {% for item in cart %}
 
-        <div class="cart-item">
+            {% set total = item.offer_price * item.qty %}
+            {% set grand_total = grand_total + total %}
 
-            <!-- IMAGE -->
-            <img src="{{ url_for('static', filename='images/' + item.image) }}"
-                 class="cart-img">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
 
-            <!-- INFO -->
-            <div class="cart-info">
+                <div class="card shadow-sm h-100">
 
-                <div class="title">{{ item.name }}</div>
-                <div>{{ item.flavour }}</div>
+                    <img src="{{ url_for('static', filename='images/' + item.image) }}"
+                         class="card-img-top"
+                         style="height:140px; object-fit:cover;">
 
-                <div class="price">
-                    ₹{{ item.offer_price }}
+                    <div class="card-body text-center p-2">
+
+                        <h6 class="fw-bold mb-1">
+                            {{ item.name }}
+                        </h6>
+
+                        <small class="text-muted d-block mb-2">
+                            {{ item.flavour }}
+                        </small>
+
+                        <div class="text-success fw-bold mb-2">
+                            ₹{{ item.offer_price }}
+                        </div>
+
+                        <div class="d-flex justify-content-center align-items-center gap-1 mb-2">
+
+                            <button type="button"
+                                    class="btn btn-outline-danger btn-sm"
+                                    onclick="changeQty(this,-1)">
+                                -
+                            </button>
+
+                            <input type="number"
+                                   name="qty_{{ item.id }}"
+                                   value="{{ item.qty }}"
+                                   min="1"
+                                   class="form-control text-center qty-input"
+                                   style="width:55px;"
+                                   data-price="{{ item.offer_price }}"
+                                   oninput="updateTotal()">
+
+                            <button type="button"
+                                    class="btn btn-outline-success btn-sm"
+                                    onclick="changeQty(this,1)">
+                                +
+                            </button>
+
+                        </div>
+
+                        <small class="fw-bold">
+                            Total :
+                            ₹<span class="item-total">
+                                {{ total }}
+                            </span>
+                        </small>
+
+                        <br>
+
+                        <a href="/remove_from_cart/{{ item.id }}"
+                           class="btn btn-danger btn-sm mt-2">
+                            Remove
+                        </a>
+
+                    </div>
+
                 </div>
 
-                <!-- QUANTITY CONTROLS -->
-                <div class="qty-box">
+            </div>
 
-                    <button type="button" onclick="changeQty(this, -1)">⬇</button>
+            {% endfor %}
 
-                    <input type="number"
-                           name="qty_{{ item.id }}"
-                           value="{{ item.qty }}"
-                           min="1"
-                           class="qty-input"
-                           data-price="{{ item.offer_price }}"
-                           oninput="updateTotal()">
+            <!-- ADD MORE CARD -->
 
-                    <button type="button" onclick="changeQty(this, 1)">⬆</button>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
 
-                </div>
+                <a href="{{ url_for('shop') }}"
+                   class="text-decoration-none">
 
-                <div class="total-text">
-                    Item Total: ₹<span class="item-total">
-                        {{ total }}
-                    </span>
-                </div>
+                    <div class="card shadow-sm h-100 border-warning">
 
-                <a href="/remove_from_cart/{{ item.id }}"
-                   class="btn btn-danger btn-sm mt-2">
-                    Remove
+                        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+
+                            <h1 class="text-warning mb-0">
+                                +
+                            </h1>
+
+                            <h6 class="text-dark mt-2">
+                                Add More
+                            </h6>
+
+                        </div>
+
+                    </div>
+
                 </a>
 
             </div>
 
         </div>
 
-        {% endfor %}
-
         <!-- CUSTOMER DETAILS -->
-        <div class="summary-box">
 
-            <h4>Customer Details</h4>
+        <div class="card shadow mt-4">
 
-            <div class="form-group">
-                <input type="text" name="customer_name" placeholder="Name" required>
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">
+                    Customer Details
+                </h5>
             </div>
 
-            <div class="form-group">
-                <input type="text" name="phone" placeholder="Phone" required>
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <input type="text"
+                               name="customer_name"
+                               class="form-control"
+                               placeholder="Customer Name"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <input type="text"
+                               name="phone"
+                               class="form-control"
+                               placeholder="Phone Number"
+                               required>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <textarea name="address"
+                                  rows="3"
+                                  class="form-control"
+                                  placeholder="Delivery Address"
+                                  required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <h4 class="text-success mb-0">
+                        Grand Total :
+                        ₹<span id="grandTotal">
+                            {{ grand_total }}
+                        </span>
+                    </h4>
+
+                    <button class="btn btn-success btn-lg">
+                        Place Order
+                    </button>
+
+                </div>
+
             </div>
-
-            <div class="form-group">
-                <textarea name="address" placeholder="Address" required></textarea>
-            </div>
-
-            <h3>
-                Grand Total: ₹<span id="grandTotal">{{ grand_total }}</span>
-            </h3>
-
-            <button class="btn btn-success checkout-btn">
-                Place Order
-            </button>
 
         </div>
 
@@ -176,40 +290,55 @@
 
 </div>
 
+</div>
+
+</div>
+
 <script>
 
-// increase / decrease qty
 function changeQty(btn, change) {
-    let input = btn.parentElement.querySelector("input");
+
+    let card = btn.closest(".card");
+
+    let input = card.querySelector(".qty-input");
+
     let value = parseInt(input.value) + change;
 
-    if (value < 1) value = 1;
+    if (value < 1) {
+        value = 1;
+    }
 
     input.value = value;
+
     updateTotal();
 }
 
-// update totals dynamically
 function updateTotal() {
 
-    let items = document.querySelectorAll(".cart-item");
     let grandTotal = 0;
 
-    items.forEach(item => {
+    document.querySelectorAll(".qty-input").forEach(input => {
 
-        let input = item.querySelector(".qty-input");
-        let price = parseFloat(input.dataset.price);
-        let qty = parseInt(input.value);
+        let qty = parseInt(input.value) || 0;
 
-        let total = price * qty;
+        let price = parseFloat(input.dataset.price) || 0;
 
-        item.querySelector(".item-total").innerText = total;
+        let total = qty * price;
+
+        let card = input.closest(".card");
+
+        card.querySelector(".item-total").innerText = total;
 
         grandTotal += total;
+
     });
 
     document.getElementById("grandTotal").innerText = grandTotal;
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    updateTotal();
+});
 
 </script>
 
